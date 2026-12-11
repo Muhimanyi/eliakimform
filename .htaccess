@@ -1,0 +1,35 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Une seule URL propre pour chaque page : pas de slash final en double
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # L'API se gère toute seule
+  RewriteRule ^api/ - [L]
+
+  # Fichiers et dossiers existants servis tels quels
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Application React : tout le reste sur index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Cache long sur les fichiers construits par Vite (noms avec empreinte)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

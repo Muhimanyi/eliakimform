@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /panier
+Disallow: /checkout
+Disallow: /compte
+Disallow: /connexion
+Disallow: /recherche
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,34 @@
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+
+# Base SQLite locale et images importées
+api/data/*.sqlite
+api/data/*.sqlite-wal
+api/data/*.sqlite-shm
+uploads/courses/
+# Secrets locaux (clés Stripe, token d'installation)
+api/config.local.php
+
+# Métadonnées de l’outil (non versionnées)
+.bolt/

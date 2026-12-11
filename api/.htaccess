@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /api/
+  # Tout ce qui n'est pas un fichier existant passe par index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Pas d'exécution PHP dans les sous-dossiers de données et de librairie
+<FilesMatch "\.(sqlite|sqlite3|db|sql|md)$">
+  Require all denied
+</FilesMatch>
